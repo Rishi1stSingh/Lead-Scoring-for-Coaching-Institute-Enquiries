@@ -1,6 +1,7 @@
 # Feature engineering experiment — Primary V2 (2,000 records)
 
-Method: Logistic Regression, 5-fold cross-validation on the 1,600 development records only. Preprocessing is fitted inside each fold. ROC-AUC is the main score. Full numbers: `feature_experiment_results.csv`.
+Method: Logistic Regression, 5-fold cross-validation on the 1,600 development records only. Preprocessing is fitted inside each fold. ROC-AUC is the main score. The full result table was kept as a local-only intermediate file (not published); the
+verified values are in the tables below.
 
 ## Results
 
@@ -28,4 +29,4 @@ Method: Logistic Regression, 5-fold cross-validation on the 1,600 development re
 
 ## Permutation importance (final config, development folds)
 
-Mean ROC-AUC drop when one column is shuffled: interest 0.0943, follow-up replies 0.0318, demo 0.0218, response time 0.0196, budget 0.0107, callback 0.0075, source 0.0009, location 0.0002, course 0.0001, preferred batch -0.0004. See `permutation_importance.csv` and `permutation_importance.png`. Importance is predictive reliance, not causality. SHAP is not used because the winner is Logistic Regression, not a tree model.
+Mean ROC-AUC drop when one column is shuffled: interest 0.0943, follow-up replies 0.0318, demo 0.0218, response time 0.0196, budget 0.0107, callback 0.0075, source 0.0009, location 0.0002, course 0.0001, preferred batch -0.0004. The local permutation importance table and chart are not published; the values are listed here. Importance is predictive reliance, not causality. SHAP is not used because the winner is Logistic Regression, not a tree model.

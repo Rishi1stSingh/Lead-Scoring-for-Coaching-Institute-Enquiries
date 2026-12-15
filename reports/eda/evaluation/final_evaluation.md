@@ -27,7 +27,9 @@ At 0.40, about 85% of future joiners are flagged (recall 0.8505), so few joiners
 
 ## Error analysis
 
-Subgroup errors on development out-of-fold predictions are in `error_subgroups_dev.csv`. Charts: `final_test_curves.png`, `final_test_calibration.png`, `final_test_confusion_matrix.png`. Test probabilities for audit: `final_test_probabilities.csv` (reporting only; not used for decisions).
+Subgroup errors, charts and test probabilities were kept as local-only intermediate files
+(not published). The verified values are summarised in this report and in
+[Final evaluation report](../../final_evaluation_report.md).
 
 ## Note on the 400-record test
 

@@ -73,6 +73,7 @@ PYTHONPATH=. uv run python -m experiments.final_assignment_evaluation.run_evalua
 | 23 | Joined | Joined | 0.7077 | 71 | Yes |
 | 24 | Not Joined | Not Joined | 0.0252 | 3 | Yes |
 
-Source (local only, excluded from the public GitHub repo):
-`experiments/final_assignment_evaluation/EVALUATION_REPORT.md` and `evaluation_results.csv`.
-This standalone copy is included so the published repository is self-contained.
+Source: the original experiment files are local only (the `experiments/` folder is excluded
+from the public GitHub repo). This standalone copy is published so the repository is
+self-contained; it is **not** the 400-record final-test result, which is in the
+[Final evaluation report](final_evaluation_report.md).

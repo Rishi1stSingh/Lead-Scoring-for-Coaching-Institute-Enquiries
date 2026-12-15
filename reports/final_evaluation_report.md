@@ -41,10 +41,11 @@ Each prediction returns:
 
 ### A.2 Dataset
 
-- **Size:** 2,000 synthetic enquiries (`data/raw/v2_enquiries.csv`), generated with seed `20270120`.
-  No real student records are used.
+- **Size:** 2,000 synthetic enquiries, generated with seed `20270120`. The generated CSVs are
+  local files under `data/` and are not published in this repository. No real student records are used.
+
 - **Split:** stratified, split seed 42 — 1,600 development/training records
-  (`data/processed/train.csv`) and 400 final-test records (`data/splits/final_test.csv`).
+  and 400 final-test records (local files, not published).
 - **Class balance:** joined rate 48.45% overall (48.44% train, 48.50% test).
   Test set: 194 joined, 206 not joined. Train set: 775 joined, 825 not joined.
 - **Prediction point:** after enquiry, first contact and counselling/demo. Every input feature is
@@ -130,11 +131,14 @@ Accuracy 0.7575, ROC-AUC 0.8440, PR-AUC 0.8331, Brier score 0.1614, confusion ma
 TN 138, FP 68, FN 29, TP 165. All values are from the stored final-test outputs named below;
 the test was scored once and was not re-run for this report.
 
-Source: `reports/eda/evaluation/final_evaluation.md`, `final_test_results.json` and
-`final_test_results.csv`, cross-checked against `models/model_metadata.json`
-(`previously_recorded_final_test_metrics`). The metadata note names the path
-`reports/evaluation/final_evaluation.md`; the actual stored file is
-`reports/eda/evaluation/final_evaluation.md`. The values agree.
+Source: [Final evaluation](eda/evaluation/final_evaluation.md) cross-checked against
+`models/model_metadata.json` (`previously_recorded_final_test_metrics`).
+
+**Metadata path note:** the frozen metadata in `models/model_metadata.json` cites the
+source as `reports/evaluation/final_evaluation.md`. That path is wrong: the actual
+published file is [`reports/eda/evaluation/final_evaluation.md`](eda/evaluation/final_evaluation.md).
+The recorded values in both places agree. The metadata file is a frozen project record
+and was not modified for this correction.
 
 | Metric | Value | Meaning for staff |
 |---|---:|---|
@@ -200,8 +204,9 @@ Worked staff example from the 400-record test at threshold 0.40: the flagged lis
 
 ### B.3 Development cross-validation results (do not mix with B.2)
 
-Source: `reports/eda/evaluation/dev_state.json`, `cross_validation_results.csv`,
-`final_test_results.json` (`dev_oof`).
+Source: local-only intermediate result files (`dev_state.json`, `cross_validation_results.csv`,
+`final_test_results.json`), verified locally and summarised here. Those files are not
+published; the published summary is [Final evaluation](eda/evaluation/final_evaluation.md).
 
 | Result type | ROC-AUC | PR-AUC | Accuracy | Precision | Recall | F1 | Brier |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -285,9 +290,11 @@ exactly as in production):
 
 ### C.4 The separate 24-case check (not predictive accuracy, not API pass rate)
 
-`experiments/final_assignment_evaluation/` contains 24 hand-written synthetic cases
-(12 expected to join, 12 expected not to join; expected outcomes are illustrative judgements,
-never passed to the model). Scored once with the frozen model at threshold 0.40:
+24 hand-written synthetic cases (12 expected to join, 12 expected not to join; expected
+outcomes are illustrative judgements, never passed to the model). The original experiment
+files are local only (the `experiments/` folder is excluded from GitHub); the published
+summary is [24-case evaluation](final_assignment_evaluation.md). Scored once with the frozen
+model at threshold 0.40:
 
 | Measure | Value |
 |---|---:|
@@ -297,7 +304,8 @@ never passed to the model). Scored once with the frozen model at threshold 0.40:
 | Recall | 0.9167 |
 | Confusion matrix | TN 12, FP 0, FN 1, TP 11 |
 
-Source: `reports/final_assignment_evaluation.md` (published standalone summary with the case table), from the local experiment `experiments/final_assignment_evaluation/` (local only; excluded from the GitHub repo).
+Source: [24-case evaluation](final_assignment_evaluation.md) (published standalone summary
+with the case table), from the local experiment noted above (local only).
 This is a small demonstration check on hand-written profiles. With 24 cases, one case changes
 accuracy by about 4 percentage points. **0.9583 must not be presented as the model's predictive
 accuracy.** The predictive accuracy figure is the final-test accuracy of 0.7575 in Section B.2.
@@ -325,11 +333,11 @@ What can be said from verified outputs:
   top 58.25% by score band) contained 165 of 194 actual joiners (recall 0.8505), and 70.82% of
   flagged leads actually joined (precision 0.7082). This is a threshold-band summary, **not** a
   Precision@k ranking fraction, and is not presented as one.
-- Development threshold table (`reports/eda/evaluation/threshold_results.csv`) shows the same
+- The development threshold table (local-only intermediate file, not published) shows the same
   trade-off at several cut-offs. It is not a Precision@k table either.
 
-To report true Precision@k / Recall@k, the saved final-test probabilities
-(`reports/eda/evaluation/final_test_probabilities.csv`, stored for audit) would have to be ranked.
+To report true Precision@k / Recall@k, the saved final-test probabilities (a local-only
+audit file, not published) would have to be ranked.
 That calculation was **not** done for this report, because the final test is consumed and must not
 be re-scored or re-used for new decisions. If the evaluator requires ranking fractions, they
 should be computed once, documented as a derived summary of stored probabilities (not a new model
@@ -388,10 +396,10 @@ Inference is local-only, so no external API cost arises.
   is trained and validated with data containing them.
 - **Not production-proven.** No live deployment, database, login, CRM integration or
   retraining/monitoring loop is implemented. The demo runs locally on localhost only.
-- **Minor documentation drift found:** `models/model_metadata.json` cites the final-evaluation
-  source as `reports/evaluation/final_evaluation.md`; the stored file is at
-  `reports/eda/evaluation/final_evaluation.md`. Values match in both places. The metadata file
-  was not edited for this report (frozen project record).
+- **Metadata path discrepancy:** the frozen `models/model_metadata.json` cites the
+  final-evaluation source as `reports/evaluation/final_evaluation.md`. The actual published
+  path is [`reports/eda/evaluation/final_evaluation.md`](eda/evaluation/final_evaluation.md).
+  The values in both places agree. The metadata file was not modified (frozen project record).
 
 ## G. What is completed and what is not
 
@@ -459,18 +467,29 @@ Inference is local-only, so no external API cost arises.
 
 ### Source index (where every number in this report came from)
 
-| Claim | Source file |
+Published sources (in this repository; clickable):
+
+| Claim | Published source |
 |---|---|
-| Final-test metrics and confusion matrix | `reports/eda/evaluation/final_evaluation.md`, `final_test_results.json`, `final_test_results.csv` |
+| Final-test metrics and confusion matrix | [Final evaluation](eda/evaluation/final_evaluation.md) |
 | Model type, C, calibration, threshold, hashes, recorded test metrics | `models/model_metadata.json`; verified by loading `models/v2_lead_scoring_model.joblib` |
-| Class distribution and split sizes | `data/splits/split_metadata.json` |
-| Development cross-validation and threshold table | `reports/eda/evaluation/dev_state.json`, `cross_validation_results.csv`, `threshold_results.csv` |
-| Benchmark (8 models) | `reports/model_comparison/model_benchmark.md` |
-| Feature candidates and permutation importance | `reports/feature_engineering/feature_engineering_experiment.md` |
-| Tuning, calibration choice, threshold choice | `reports/tuning/tuning_and_calibration.md` |
+| Benchmark (8 models) | [Model benchmark](model_comparison/model_benchmark.md) |
+| Feature candidates and permutation importance | [Feature engineering experiment](feature_engineering/feature_engineering_experiment.md) |
+| Tuning, calibration choice, threshold choice | [Tuning and calibration](tuning/tuning_and_calibration.md) |
 | API/functional tests (91) | `tests/` (run: `PYTHONPATH=. uv run pytest tests -q` -> 91 passed) |
-| 24-case check | `reports/final_assignment_evaluation.md`; local experiment `experiments/final_assignment_evaluation/EVALUATION_REPORT.md` |
-| Cost per 100 requests | Section E above; code check of inference path (local experiment note `experiments/final_assignment_evaluation/COST_PER_100_REQUESTS.md`, local only) |
+| 24-case check | [24-case evaluation](final_assignment_evaluation.md) |
+| Cost per 100 requests | Section E above; code check of inference path |
+
+Local-only evidence files (verified locally, **not published**; the values above are taken
+from them and cross-checked against the published sources):
+
+| Claim | Local-only file |
+|---|---|
+| Final-test result tables | `final_test_results.json`, `final_test_results.csv` |
+| Class distribution and split sizes | `data/splits/split_metadata.json` (under the excluded `/data/` folder) |
+| Development cross-validation and threshold table | `dev_state.json`, `cross_validation_results.csv`, `threshold_results.csv` |
+| 24-case experiment originals | `experiments/final_assignment_evaluation/` (the `experiments/` folder is excluded from GitHub) |
+| Cost note original | `experiments/final_assignment_evaluation/COST_PER_100_REQUESTS.md` (local only) |
 
 Frozen-file integrity for this report: model SHA-256, full-dataset SHA-256 and train SHA-256 were
 re-checked and match `split_metadata.json` / `model_metadata.json` exactly. No model, data,

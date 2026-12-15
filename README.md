@@ -100,9 +100,11 @@ Frontend (`frontend/package.json`):
 
 ## D. Dataset and Features
 
-- **Size:** exactly 2,000 synthetic records (`data/raw/v2_enquiries.csv`), generator seed `20270120`.
-- **Split:** stratified, split seed 42 — 1,600 training/development records
-  (`data/processed/train.csv`) and 400 final-test records (`data/splits/final_test.csv`).
+- **Size:** exactly 2,000 synthetic records, generator seed `20270120`. The generated CSVs
+  live under `data/` locally and are **not shipped in this repository** (the `/data/` folder
+  is excluded by `.gitignore`); regenerate them with `src/data/generate_v2.py` if needed.
+- **Split:** stratified, split seed 42 — 1,600 training/development records and
+  400 final-test records (local `data/` files, not published).
   Joining rate: 48.45% overall (48.44% train, 48.50% test).
 - **Prediction point:** after initial enquiry, first contact, and the counselling/demo opportunity.
   Every input feature is known at that point.
@@ -172,12 +174,12 @@ Preprocessing was refit inside each fold, so validation folds do not leak into t
 - **Benchmark:** eight models on the same preprocessing. Logistic Regression had the best ROC-AUC
   (0.8044 base), PR-AUC, Brier score and log loss, ahead of SVM (0.8019), Gradient Boosting
   (0.7947), Random Forest (0.7903), HistGradientBoosting (0.7887), Extra Trees (0.7721),
-  Decision Tree (0.6624) and Dummy (0.5000). See `reports/model_comparison/model_benchmark.md`.
+  Decision Tree (0.6624) and Dummy (0.5000). See [Model benchmark](reports/model_comparison/model_benchmark.md).
 - **Feature candidates:** seven derived candidates were tested. None was kept as an extra feature.
   Log response time was kept as a replacement for raw response time (+0.0039 ROC-AUC).
-  See `reports/feature_engineering/feature_engineering_experiment.md`.
+  See [Feature engineering experiment](reports/feature_engineering/feature_engineering_experiment.md).
 - **Tuning:** Logistic Regression kept `C=0.01`; tuned with log response time, development
-  ROC-AUC was 0.8124. See `reports/tuning/tuning_and_calibration.md`.
+  ROC-AUC was 0.8124. See [Tuning and calibration](reports/tuning/tuning_and_calibration.md).
 - **Calibration:** sigmoid improved Brier (0.1771 vs 0.1787 uncalibrated) and log loss
   (0.5311 vs 0.5363) in the nested development check, so sigmoid calibration was selected.
   These development numbers are not final-test metrics.
@@ -211,9 +213,9 @@ Evaluation documents (all in this repository):
   stored final-test evaluation (400 records, scored once).
 - [`reports/final_assignment_evaluation.md`](reports/final_assignment_evaluation.md) —
   independent 24-case synthetic demonstration check (separate from the final test above).
-- Supporting development reports: `reports/model_comparison/model_benchmark.md`,
-  `reports/feature_engineering/feature_engineering_experiment.md`,
-  `reports/tuning/tuning_and_calibration.md`.
+- Supporting development reports: [Model benchmark](reports/model_comparison/model_benchmark.md),
+  [Feature engineering experiment](reports/feature_engineering/feature_engineering_experiment.md),
+  [Tuning and calibration](reports/tuning/tuning_and_calibration.md).
 
 ### Final test results (scored once)
 
@@ -298,7 +300,9 @@ the frozen model at 0.40: 23 of 24 correct — accuracy 0.9583, precision 1.0000
 real-world validation and **not** the final-test accuracy (0.7575, Section B.2 above).
 One case changes its accuracy by about 4 percentage points.
 
-Run it with:
+The original experiment files are kept locally only (the `experiments/` folder is excluded
+from GitHub), so this command will **not** work in a fresh GitHub clone. In the author's
+local copy it is run with:
 
 ```bash
 PYTHONPATH=. uv run python -m experiments.final_assignment_evaluation.run_evaluation

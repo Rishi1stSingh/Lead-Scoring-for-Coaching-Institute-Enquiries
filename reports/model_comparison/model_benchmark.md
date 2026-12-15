@@ -1,6 +1,7 @@
 # Model benchmark — Primary V2 (2,000 records)
 
-Method: eight models, same preprocessing, 5-fold cross-validation on the 1,600 development records only. Scores below are out-of-fold predictions. ROC-AUC is the main score. Full numbers: `benchmark_results.csv`, `benchmark_folds.csv`, `benchmark_cv_summary.csv`.
+Method: eight models, same preprocessing, 5-fold cross-validation on the 1,600 development records only. Scores below are out-of-fold predictions. ROC-AUC is the main score. The full result tables were kept as local-only intermediate files (not published); the
+verified values are in the table below.
 
 | Model | ROC-AUC | PR-AUC | Accuracy @0.50 | Brier | Log loss |
 |---|---:|---:|---:|---:|---:|
@@ -13,12 +14,10 @@ Method: eight models, same preprocessing, 5-fold cross-validation on the 1,600 d
 | Decision Tree | 0.6624 | 0.5931 | 0.6625 | 0.3375 | 6.9941 |
 | Dummy (most frequent) | 0.5000 | 0.4844 | 0.5156 | 0.4844 | 10.0378 |
 
-*See CSV for exact values.
+*The local CSV holds the exact value.
 
 ## Finding
 
 **Logistic Regression wins at 2,000 records as well** (ROC-AUC 0.8044 base; 0.8124 tuned with log response time). The winner was verified by cross-validation at this smaller size; it was not assumed from the 10,000-record run. SVM is close on ROC-AUC but worse on PR-AUC, Brier and log loss, and slower. Gradient Boosting is third.
 
-This matches EXP-V2-003: with 1,600 training records, Logistic Regression nearly matches its 8,000-record performance. The small sample does not change the model ranking here.
-
-Tuning is in `reports/tuning/tuning_and_calibration.md`.
+Tuning is in [Tuning and calibration](../tuning/tuning_and_calibration.md).
