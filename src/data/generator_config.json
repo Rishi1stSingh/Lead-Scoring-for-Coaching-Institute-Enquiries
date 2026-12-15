@@ -1,0 +1,105 @@
+{
+  "experiment": "EXP-V2-001",
+  "version": 2,
+  "prediction_point": "After initial enquiry, first contact and initial counselling/demo opportunity, before prioritisation for admissions follow-up",
+  "n_records": 2000,
+  "random_seed": 20270120,
+  "split_seed": 42,
+  "target": "outcome",
+  "target_values": {"1": "Joined", "0": "Not Joined"},
+  "courses": ["Data Science", "Python Programming", "Web Development", "AI & Machine Learning", "Full Stack Development", "Cloud Computing", "Cyber Security"],
+  "course_fees_inr": {"Data Science": 85000, "Python Programming": 35000, "Web Development": 45000, "AI & Machine Learning": 95000, "Full Stack Development": 65000, "Cloud Computing": 75000, "Cyber Security": 80000},
+  "locations": ["Amritsar", "Ludhiana", "Jalandhar", "Chandigarh", "Patiala", "Other"],
+  "location_weights": [0.20, 0.22, 0.15, 0.18, 0.10, 0.15],
+  "sources": ["Instagram", "Facebook", "Google", "Walk-in", "Referral", "Website"],
+  "source_weights": [0.22, 0.12, 0.20, 0.14, 0.12, 0.20],
+  "course_given_location": {
+    "Amritsar": {"Data Science": 0.18, "Python Programming": 0.17, "Web Development": 0.15, "AI & Machine Learning": 0.14, "Full Stack Development": 0.13, "Cloud Computing": 0.11, "Cyber Security": 0.12},
+    "Ludhiana": {"Data Science": 0.19, "Python Programming": 0.16, "Web Development": 0.14, "AI & Machine Learning": 0.15, "Full Stack Development": 0.14, "Cloud Computing": 0.11, "Cyber Security": 0.11},
+    "Jalandhar": {"Data Science": 0.16, "Python Programming": 0.18, "Web Development": 0.16, "AI & Machine Learning": 0.13, "Full Stack Development": 0.14, "Cloud Computing": 0.12, "Cyber Security": 0.11},
+    "Chandigarh": {"Data Science": 0.24, "Python Programming": 0.13, "Web Development": 0.13, "AI & Machine Learning": 0.20, "Full Stack Development": 0.12, "Cloud Computing": 0.10, "Cyber Security": 0.08},
+    "Patiala": {"Data Science": 0.15, "Python Programming": 0.19, "Web Development": 0.17, "AI & Machine Learning": 0.12, "Full Stack Development": 0.14, "Cloud Computing": 0.12, "Cyber Security": 0.11},
+    "Other": {"Data Science": 0.20, "Python Programming": 0.15, "Web Development": 0.15, "AI & Machine Learning": 0.18, "Full Stack Development": 0.12, "Cloud Computing": 0.10, "Cyber Security": 0.10}
+  },
+  "source_given_course": {
+    "Data Science": {"Instagram": 0.16, "Facebook": 0.10, "Google": 0.26, "Walk-in": 0.08, "Referral": 0.22, "Website": 0.18},
+    "Python Programming": {"Instagram": 0.24, "Facebook": 0.14, "Google": 0.20, "Walk-in": 0.12, "Referral": 0.12, "Website": 0.18},
+    "Web Development": {"Instagram": 0.24, "Facebook": 0.13, "Google": 0.19, "Walk-in": 0.14, "Referral": 0.11, "Website": 0.19},
+    "AI & Machine Learning": {"Instagram": 0.14, "Facebook": 0.09, "Google": 0.27, "Walk-in": 0.08, "Referral": 0.24, "Website": 0.18},
+    "Full Stack Development": {"Instagram": 0.22, "Facebook": 0.12, "Google": 0.21, "Walk-in": 0.12, "Referral": 0.14, "Website": 0.19},
+    "Cloud Computing": {"Instagram": 0.15, "Facebook": 0.10, "Google": 0.25, "Walk-in": 0.10, "Referral": 0.21, "Website": 0.19},
+    "Cyber Security": {"Instagram": 0.17, "Facebook": 0.11, "Google": 0.24, "Walk-in": 0.10, "Referral": 0.20, "Website": 0.18}
+  },
+  "response_time": {
+    "base_median_minutes": 60,
+    "sigma": 0.85,
+    "clip_max_minutes": 10080,
+    "source_median_multipliers": {"Walk-in": 0.17, "Referral": 0.42, "Google": 0.58, "Website": 1.25, "Instagram": 1.50, "Facebook": 2.00},
+    "engagement_effect_on_log_median": -0.30,
+    "definition": "Minutes taken by the student to respond to the initial contact by the institute; known after first contact"
+  },
+  "follow_up": {
+    "attempt_base_mean": 4.0,
+    "attempt_source_multipliers": {"Facebook": 0.80, "Instagram": 0.90, "Walk-in": 1.00, "Website": 1.05, "Google": 1.25, "Referral": 1.40},
+    "max_attempts": 8,
+    "base_reply_probabilities": {"Facebook": 0.40, "Instagram": 0.45, "Website": 0.50, "Google": 0.55, "Walk-in": 0.65, "Referral": 0.70},
+    "engagement_effect_on_reply_logit": 0.50,
+    "definition": "Number of follow-ups that received a student response (replies), between first contact and the prediction point; attempts are latent and not stored"
+  },
+  "counselling_features": {
+    "demo_attended": {
+      "type": "binary 0/1",
+      "baseline_logit": -0.55,
+      "engagement_effect": 0.85,
+      "source_effects": {"Walk-in": 0.55, "Referral": 0.45, "Google": 0.15, "Website": 0.05, "Instagram": -0.10, "Facebook": -0.20},
+      "definition": "Student attended the introductory/demo class offered after first contact; recorded before the prediction point"
+    },
+    "callback_requested": {
+      "type": "binary 0/1",
+      "baseline_logit": -1.05,
+      "engagement_effect": 0.75,
+      "source_effects": {"Referral": 0.35, "Walk-in": 0.25, "Google": 0.05, "Website": 0.0, "Instagram": -0.10, "Facebook": -0.15},
+      "definition": "Student asked the institute to call back at a later time during first contact or counselling; recorded before the prediction point"
+    },
+    "student_interest_level": {
+      "type": "ordinal Low/Medium/High/Very High",
+      "cutpoints_on_latent": [-0.85, 0.35],
+      "latent": "0.95*engagement + 0.35*demo_attended + 0.25*callback_requested + Normal(0, 0.65)",
+      "definition": "Interest level recorded by the counsellor during initial counselling, based on questions asked, fee discussion and stated intent; recorded before the prediction point"
+    },
+    "budget_range": {
+      "type": "categorical Below fees / Near fees / Above fees",
+      "probability_weights_by_affordability": {
+        "low": [0.55, 0.35, 0.10],
+        "medium": [0.25, 0.55, 0.20],
+        "high": [0.08, 0.42, 0.50]
+      },
+      "affordability_latent": "0.55*engagement + Normal(0, 1.0); tertiles define low/medium/high affordability",
+      "definition": "Student stated budget compared with the fee of the chosen course: Below fees (budget < 80% of fee), Near fees (80%-120%), Above fees (>120%); asked during counselling"
+    },
+    "preferred_batch": {
+      "type": "categorical Morning/Afternoon/Evening/Weekend",
+      "base_weights": [0.25, 0.15, 0.35, 0.25],
+      "definition": "Batch timing the student prefers, recorded during enquiry/counselling"
+    }
+  },
+  "outcome_model": {
+    "formula": "logit(p) = intercept + beta_response*log1p(response_time_minutes/60) + beta_followup*follow_up_count + beta_demo*demo_attended + beta_callback*callback_requested + beta_interest[student_interest_level] + beta_budget[budget_range] + beta_source[source] + beta_course[course] + beta_location[location] + 0.40*engagement",
+    "intercept": -2.10,
+    "beta_response_per_log1p_hours": -0.45,
+    "beta_followup_per_reply": 0.22,
+    "beta_demo": 0.65,
+    "beta_callback": 0.35,
+    "beta_interest": {"Low": 0.0, "Medium": 0.55, "High": 1.05, "Very High": 1.45},
+    "beta_budget": {"Below fees": 0.0, "Near fees": 0.45, "Above fees": 0.70},
+    "beta_source": {"Instagram": 0.0, "Facebook": -0.05, "Google": 0.15, "Walk-in": 0.25, "Referral": 0.40, "Website": 0.05},
+    "beta_course": {"Data Science": 0.10, "Python Programming": 0.0, "Web Development": 0.0, "AI & Machine Learning": 0.15, "Full Stack Development": 0.05, "Cloud Computing": 0.0, "Cyber Security": 0.05},
+    "beta_location": {"Amritsar": 0.05, "Ludhiana": 0.0, "Jalandhar": 0.0, "Chandigarh": 0.20, "Patiala": 0.0, "Other": -0.05},
+    "engagement_effect": 0.40,
+    "sampling": "outcome = 1 if Uniform(0,1) < p else 0 (Bernoulli draw, independent given p)"
+  },
+  "latent_variables_never_used_as_inputs": ["engagement", "followup_attempts"],
+  "sklearn_cv": {"n_splits": 5, "shuffle": true, "random_state": 42},
+  "thresholds_evaluated": [0.30, 0.40, 0.50, 0.60, 0.70],
+  "ranking_fractions_evaluated": [0.10, 0.20, 0.30]
+}

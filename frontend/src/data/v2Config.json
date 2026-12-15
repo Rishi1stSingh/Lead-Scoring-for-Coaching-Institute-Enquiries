@@ -1,0 +1,46 @@
+{
+  "courses": [
+    "Data Science",
+    "Python Programming",
+    "Web Development",
+    "AI & Machine Learning",
+    "Full Stack Development",
+    "Cloud Computing",
+    "Cyber Security"
+  ],
+  "sources": [
+    "Instagram",
+    "Facebook",
+    "Google",
+    "Walk-in",
+    "Referral",
+    "Website"
+  ],
+  "locations": [
+    "Amritsar",
+    "Ludhiana",
+    "Jalandhar",
+    "Chandigarh",
+    "Patiala",
+    "Other"
+  ],
+  "budget_ranges": [
+    "Below fees",
+    "Near fees",
+    "Above fees"
+  ],
+  "preferred_batches": [
+    "Morning",
+    "Afternoon",
+    "Evening",
+    "Weekend"
+  ],
+  "interest_order": [
+    "Low",
+    "Medium",
+    "High",
+    "Very High"
+  ],
+  "response_time_minutes_max": 10080,
+  "follow_up_count_max": 8
+}
