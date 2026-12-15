@@ -1,0 +1,74 @@
+{
+  "model_type": "Logistic Regression (tuned)",
+  "feature_names": [
+    "course",
+    "source",
+    "location",
+    "response_time_minutes",
+    "follow_up_count",
+    "demo_attended",
+    "callback_requested",
+    "budget_range",
+    "student_interest_level",
+    "preferred_batch"
+  ],
+  "feature_order": [
+    "course",
+    "source",
+    "location",
+    "response_time_minutes",
+    "follow_up_count",
+    "demo_attended",
+    "callback_requested",
+    "budget_range",
+    "student_interest_level",
+    "preferred_batch"
+  ],
+  "use_log_response_time": true,
+  "preprocessing": "OneHot(course,source,location,budget_range,preferred_batch); Ordinal(student_interest_level); StandardScaler(numeric)",
+  "hyperparameters": {
+    "classifier__C": 0.01
+  },
+  "calibration": "sigmoid",
+  "threshold": 0.4,
+  "training_rows": 1600,
+  "training_dataset": "data/processed/train.csv",
+  "training_dataset_sha256": "34428cedae1ad94b6ca71ae961723ec95cf3081e122deaa602cd4dfdee1b95d8",
+  "full_dataset_sha256": "178ee0924b7f72460f64d43ad1ddc37840ff0d3dc19feea1275388a516c6c810",
+  "training_seed": 42,
+  "generator_seed": 20270120,
+  "split_seed": 42,
+  "n_records_primary": 2000,
+  "n_test_rows": 400,
+  "versions": {
+    "python": "3.13.13",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "training_date": "2026-12-15",
+  "train_runtime_s": 0.27,
+  "note": "Primary V2 model. Features are the ten approved V2 inputs. No identifier or target input.",
+  "model_version": "v2-2000-lr-c001-sigmoid-thr040-20270120",
+  "dataset_version": "primary-v2-2000-seed20270120",
+  "test_split_size": 400,
+  "previously_recorded_final_test_metrics": {
+    "roc_auc": 0.844,
+    "pr_auc": 0.8331,
+    "accuracy_at_0.40": 0.7575,
+    "precision_at_0.40": 0.7082,
+    "recall_at_0.40": 0.8505,
+    "f1_at_0.40": 0.7728,
+    "brier_test": 0.1614,
+    "log_loss_test": 0.4926,
+    "confusion_matrix_at_0.40": {
+      "tn": 138,
+      "fp": 68,
+      "fn": 29,
+      "tp": 165
+    },
+    "source": "reports/evaluation/final_evaluation.md (scored once; not recomputed in cleanup)"
+  },
+  "calibration_note": "Sigmoid chosen by nested development check (Brier 0.1771). Final-test Brier is 0.1614.",
+  "artifact_sha256_note": "See experiments/migration_archive/cleanup_preservation_manifest.json"
+}

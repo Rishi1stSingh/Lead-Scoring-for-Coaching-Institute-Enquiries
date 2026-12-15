@@ -1,0 +1,34 @@
+[project]
+name = "lead-scoring-for-coaching-institute-enquiries"
+version = "0.1.0"
+description = "Lead scoring for coaching institute enquiries (synthetic V2 project)"
+readme = "README.md"
+authors = [
+    { name = "Rishi1stSingh", email = "singhmanharsh4@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "shap>=0.54.1",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# The project lives under src/ as application code (src.api, src.models...),
+# not as an importable package named after the project. Do not try to build
+# or install the root project itself; only sync its dependencies.
+package = false

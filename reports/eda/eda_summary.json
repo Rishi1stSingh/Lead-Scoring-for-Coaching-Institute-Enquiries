@@ -1,0 +1,309 @@
+{
+  "n_rows": 1600,
+  "n_cols": 12,
+  "columns": [
+    "enquiry_id",
+    "course",
+    "source",
+    "location",
+    "response_time_minutes",
+    "follow_up_count",
+    "demo_attended",
+    "callback_requested",
+    "budget_range",
+    "student_interest_level",
+    "preferred_batch",
+    "outcome"
+  ],
+  "dtypes": {
+    "enquiry_id": "int64",
+    "course": "str",
+    "source": "str",
+    "location": "str",
+    "response_time_minutes": "int64",
+    "follow_up_count": "int64",
+    "demo_attended": "int64",
+    "callback_requested": "int64",
+    "budget_range": "str",
+    "student_interest_level": "str",
+    "preferred_batch": "str",
+    "outcome": "int64"
+  },
+  "missing": {
+    "enquiry_id": 0,
+    "course": 0,
+    "source": 0,
+    "location": 0,
+    "response_time_minutes": 0,
+    "follow_up_count": 0,
+    "demo_attended": 0,
+    "callback_requested": 0,
+    "budget_range": 0,
+    "student_interest_level": 0,
+    "preferred_batch": 0,
+    "outcome": 0
+  },
+  "joined_rate": 0.484375,
+  "joined_n": 775,
+  "dup_full_rows": 0,
+  "dup_ids": 0,
+  "id_unique": true,
+  "unique_counts": {
+    "enquiry_id": 1600,
+    "course": 7,
+    "source": 6,
+    "location": 6,
+    "response_time_minutes": 314,
+    "follow_up_count": 9,
+    "demo_attended": 2,
+    "callback_requested": 2,
+    "budget_range": 3,
+    "student_interest_level": 4,
+    "preferred_batch": 4,
+    "outcome": 2
+  },
+  "numeric_summary": {
+    "response_time_minutes": {
+      "count": 1600.0,
+      "mean": 87.6,
+      "std": 133.61,
+      "min": 1.0,
+      "25%": 20.0,
+      "50%": 47.0,
+      "75%": 99.0,
+      "max": 1563.0
+    },
+    "follow_up_count": {
+      "count": 1600.0,
+      "mean": 2.37,
+      "std": 1.75,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 3.0,
+      "max": 8.0
+    }
+  },
+  "numeric_skew": {
+    "response_time_minutes": 4.6838546429926575,
+    "follow_up_count": 0.73785335249727
+  },
+  "log_response_skew": 0.03563997036872272,
+  "invalid": {
+    "response_le0": 0,
+    "response_gt_10080": 0,
+    "follow_outside_0_8": 0
+  },
+  "join_rates": {
+    "source": {
+      "Facebook": {
+        "rate": 0.3373,
+        "n": 166
+      },
+      "Google": {
+        "rate": 0.491,
+        "n": 389
+      },
+      "Instagram": {
+        "rate": 0.3654,
+        "n": 301
+      },
+      "Referral": {
+        "rate": 0.6568,
+        "n": 271
+      },
+      "Walk-in": {
+        "rate": 0.5813,
+        "n": 160
+      },
+      "Website": {
+        "rate": 0.4696,
+        "n": 313
+      }
+    },
+    "course": {
+      "AI & Machine Learning": {
+        "rate": 0.4863,
+        "n": 255
+      },
+      "Cloud Computing": {
+        "rate": 0.5376,
+        "n": 173
+      },
+      "Cyber Security": {
+        "rate": 0.481,
+        "n": 158
+      },
+      "Data Science": {
+        "rate": 0.5081,
+        "n": 309
+      },
+      "Full Stack Development": {
+        "rate": 0.4902,
+        "n": 204
+      },
+      "Python Programming": {
+        "rate": 0.4582,
+        "n": 275
+      },
+      "Web Development": {
+        "rate": 0.4381,
+        "n": 226
+      }
+    },
+    "location": {
+      "Amritsar": {
+        "rate": 0.5056,
+        "n": 360
+      },
+      "Chandigarh": {
+        "rate": 0.5104,
+        "n": 288
+      },
+      "Jalandhar": {
+        "rate": 0.4398,
+        "n": 216
+      },
+      "Ludhiana": {
+        "rate": 0.4769,
+        "n": 346
+      },
+      "Other": {
+        "rate": 0.481,
+        "n": 237
+      },
+      "Patiala": {
+        "rate": 0.4706,
+        "n": 153
+      }
+    },
+    "student_interest_level": {
+      "High": {
+        "rate": 0.6215,
+        "n": 465
+      },
+      "Low": {
+        "rate": 0.1703,
+        "n": 323
+      },
+      "Medium": {
+        "rate": 0.3736,
+        "n": 538
+      },
+      "Very High": {
+        "rate": 0.8394,
+        "n": 274
+      }
+    },
+    "budget_range": {
+      "Above fees": {
+        "rate": 0.6152,
+        "n": 447
+      },
+      "Below fees": {
+        "rate": 0.3465,
+        "n": 456
+      },
+      "Near fees": {
+        "rate": 0.4907,
+        "n": 697
+      }
+    },
+    "demo_attended": {
+      "0": {
+        "rate": 0.3481,
+        "n": 928
+      },
+      "1": {
+        "rate": 0.6726,
+        "n": 672
+      }
+    },
+    "callback_requested": {
+      "0": {
+        "rate": 0.4101,
+        "n": 1129
+      },
+      "1": {
+        "rate": 0.6624,
+        "n": 471
+      }
+    },
+    "preferred_batch": {
+      "Afternoon": {
+        "rate": 0.4939,
+        "n": 245
+      },
+      "Evening": {
+        "rate": 0.4699,
+        "n": 549
+      },
+      "Morning": {
+        "rate": 0.4786,
+        "n": 397
+      },
+      "Weekend": {
+        "rate": 0.5037,
+        "n": 409
+      }
+    },
+    "follow_up_count": {
+      "0": {
+        "rate": 0.2264,
+        "n": 212
+      },
+      "1": {
+        "rate": 0.3857,
+        "n": 363
+      },
+      "2": {
+        "rate": 0.4475,
+        "n": 362
+      },
+      "3": {
+        "rate": 0.5405,
+        "n": 296
+      },
+      "4": {
+        "rate": 0.6957,
+        "n": 161
+      },
+      "5": {
+        "rate": 0.7411,
+        "n": 112
+      },
+      "6": {
+        "rate": 0.6792,
+        "n": 53
+      },
+      "7": {
+        "rate": 0.8438,
+        "n": 32
+      },
+      "8": {
+        "rate": 0.7778,
+        "n": 9
+      }
+    }
+  },
+  "corr_with_outcome": {
+    "response_time_minutes": -0.19,
+    "log_response_time": -0.284,
+    "follow_up_count": 0.307,
+    "demo_attended": 0.321,
+    "callback_requested": 0.23,
+    "interest_code": 0.452,
+    "budget_code": 0.202
+  },
+  "cramers_v": {
+    "course-source": 0.09736304765070093,
+    "course-location": 0.09037939336419344,
+    "source-location": 0.053265738054601906,
+    "interest-demo": 0.4418343048276988,
+    "interest-callback": 0.32734218659177294,
+    "demo-callback": 0.13942305365940125
+  },
+  "min_course_source_combo_n": 12,
+  "max_course_source_combo_n": 78,
+  "small_combos_under_30": 16
+}
