@@ -41,3 +41,29 @@ Thumbs.db
 
 # V1-era report (local history only)
 reports/final_holdout_evaluation.md
+
+# Curated published reports only. The intermediate files below stay local:
+# development audits, cleanup records, EDA plots, raw result tables and
+# binary/intermediate outputs. The final V2 submission keeps the main
+# evaluation report, the final-test evaluation, the benchmark, tuning and
+# feature-engineering reports, and the 24-case evaluation summary.
+reports/EXP-GEN-001_predictability_audit.md
+reports/FINAL_ASSIGNMENT_COMPLETION_REPORT.md
+reports/FINAL_SUBMISSION_AUDIT.md
+reports/feature_audit_next_phase.md
+reports/cleanup/
+reports/project_comparison/
+reports/robustness/
+reports/eda/*.png
+reports/eda/eda_summary.json
+reports/eda/eda_summary.md
+reports/eda/v2_eda_report.md
+reports/eda/evaluation/*.csv
+reports/eda/evaluation/*.json
+reports/eda/evaluation/*.npy
+reports/eda/evaluation/*.png
+reports/feature_engineering/*.csv
+reports/feature_engineering/*.png
+reports/feature_engineering/importance_notes.md
+reports/model_comparison/*.csv
+reports/tuning/*.csv

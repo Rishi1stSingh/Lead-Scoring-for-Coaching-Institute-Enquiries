@@ -202,6 +202,19 @@ feature causes a student to join.
 
 ## F. Model Evaluation
 
+Evaluation documents (all in this repository):
+
+- [`reports/final_evaluation_report.md`](reports/final_evaluation_report.md) — main final
+  evaluation report: methodology, final-test metrics, API tests, cost, limitations, and
+  "What Would Change with Real-World Data?".
+- [`reports/eda/evaluation/final_evaluation.md`](reports/eda/evaluation/final_evaluation.md) —
+  stored final-test evaluation (400 records, scored once).
+- [`reports/final_assignment_evaluation.md`](reports/final_assignment_evaluation.md) —
+  independent 24-case synthetic demonstration check (separate from the final test above).
+- Supporting development reports: `reports/model_comparison/model_benchmark.md`,
+  `reports/feature_engineering/feature_engineering_experiment.md`,
+  `reports/tuning/tuning_and_calibration.md`.
+
 ### Final test results (scored once)
 
 The 400-record final test was scored **once**, after the pipeline was frozen
@@ -233,10 +246,22 @@ Confusion matrix at 0.40:
   not use the threshold.
 - **PR-AUC (0.8331):** ranking quality for the Joined class. Useful when one class matters more.
 - **Accuracy (0.7575):** share of all 400 test predictions that were correct at threshold 0.40.
-- **Precision (0.7082):** when the model says Joined, it is right about 71% of the time.
-  The other ~29% are false alarms (68 cases) where staff would spend time on a lead that does not join.
-- **Recall (0.8505):** of all actual joiners in the test, about 85% were flagged.
-  The other ~15% (29 cases) were missed joiners.
+### Precision and recall — the two staff numbers (synthetic final test, threshold 0.40)
+
+- **Precision 0.7082:** Of the enquiries predicted as likely to join, how many actually joined?
+  165 of 233 flagged leads joined (165 / (165 + 68)). Plain meaning: if staff work the flagged
+  list first, about 71 of every 100 calls reach a student who joins; about 29 do not. Precision
+  tells staff how much to trust the flagged list.
+- **Recall 0.8505:** Of all enquiries that actually joined, how many did the model identify?
+  165 of 194 actual joiners were flagged (165 / (165 + 29)). Plain meaning: about 85 of every 100
+  future joiners are flagged; about 15 are missed and sit in the low-priority queue. Recall tells
+  staff how many joiners they may fail to prioritise.
+
+Accuracy 0.7575 (303 of 400 correct), ROC-AUC 0.8440, PR-AUC 0.8331 and Brier score 0.1614 give
+the wider picture, but accuracy alone hides the precision/recall trade-off: lowering the cut-off
+raises recall and lowers precision, and vice versa. Threshold 0.40 favours finding joiners,
+which is the usual counselling preference (a missed joiner costs more than one extra call).
+Confusion matrix at 0.40: TN 138, FP 68, FN 29, TP 165.
 - **F1 (0.7728):** one number that balances precision and recall.
 - **Brier score (0.1614):** average squared error of the probability. Lower is better.
   It checks probability quality, not only the yes/no class.
@@ -244,16 +269,33 @@ Confusion matrix at 0.40:
 For staff: at 0.40 few joiners are missed, but about 3 in 10 flagged leads do not join.
 A 400-record test is noisy; treat differences under about 0.02 ROC-AUC as weak evidence.
 
+### What would change with real data? (short summary)
+
+The current model has been evaluated on **synthetic data only**. Its reported metrics are
+**not guaranteed to transfer** to real coaching-institute enquiries. With real data expect:
+
+- Different enquiry mix and a lower joining rate than 48%, which changes precision directly.
+- Messy counsellor-entered data (late or inconsistent response times, follow-up counts and
+  interest judgements), which can weaken the strongest features.
+- Different feature relationships and student behaviour (fees, family decisions, competitor
+  offers), so precision, recall and ROC-AUC must all be re-measured.
+- A need to retrain and recalibrate on representative historical data, handle class imbalance
+  and drift, protect student privacy and consent, and validate with counsellors in a shadow
+  period before any operational use.
+
+Full discussion: the "What Would Change with Real-World Data?" section (Section I) in
+[`reports/final_evaluation_report.md`](reports/final_evaluation_report.md).
+
 Do not confuse these final-test numbers with development cross-validation results
 (development ROC-AUC 0.8124, PR-AUC 0.8081 for the tuned configuration).
 
 ### Independent 24-case synthetic evaluation
 
-`experiments/final_assignment_evaluation/` holds 24 hand-written synthetic cases
-(12 expected to join, 12 expected not to join), scored once with the frozen model at 0.40:
-23 of 24 correct — accuracy 0.9583, precision 1.0000, recall 0.9167
-(TN 12, FP 0, FN 1, TP 11). See `experiments/final_assignment_evaluation/EVALUATION_REPORT.md`.
-This is a small demonstration check on hand-written cases, **not** real-world validation.
+[`reports/final_assignment_evaluation.md`](reports/final_assignment_evaluation.md) describes
+24 hand-written synthetic cases (12 expected to join, 12 expected not to join), scored once with
+the frozen model at 0.40: 23 of 24 correct — accuracy 0.9583, precision 1.0000, recall 0.9167
+(TN 12, FP 0, FN 1, TP 11). This is a small demonstration check on hand-written cases, **not**
+real-world validation and **not** the final-test accuracy (0.7575, Section B.2 above).
 One case changes its accuracy by about 4 percentage points.
 
 Run it with:
@@ -518,7 +560,7 @@ Predictions use the locally loaded scikit-learn model. No paid external API is c
 
 This excludes electricity, hosting, domain and development time. If the app is deployed later on
 a paid server, hosting is charged for server running time, not per prediction in this design.
-See `experiments/final_assignment_evaluation/COST_PER_100_REQUESTS.md`.
+See Section E of [`reports/final_evaluation_report.md`](reports/final_evaluation_report.md).
 
 ## L. Assumptions and Limitations
 
