@@ -151,6 +151,7 @@ app.add_middleware(
     allow_origins=[
         "https://lead-scoring-for-coaching-institute.vercel.app",
         "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
+        "https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app",
         "http://127.0.0.1:5174",
         "http://localhost:5174",
         "http://127.0.0.1:5173",

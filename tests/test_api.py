@@ -187,7 +187,28 @@ def test_cors_disallowed_origin_no_header(client: TestClient):
 PRODUCTION_ORIGINS = [
     "https://lead-scoring-for-coaching-institute.vercel.app",
     "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
+    "https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app",
 ]
+
+
+def test_cors_exact_deployment_origin_ovmdwptf2(client: TestClient):
+    # Regression test for the live Vercel deployment origin.
+    origin = "https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app"
+    r = client.options(
+        "/predict-batch",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert r.status_code == 200
+    assert r.headers.get("access-control-allow-origin") == origin
+    assert "POST" in r.headers.get("access-control-allow-methods", "")
+    assert "content-type" in r.headers.get("access-control-allow-headers", "").lower()
+    h = client.get("/health", headers={"Origin": origin})
+    assert h.status_code == 200
+    assert h.headers.get("access-control-allow-origin") == origin
 
 
 def test_cors_production_origins_on_predict(client: TestClient):
