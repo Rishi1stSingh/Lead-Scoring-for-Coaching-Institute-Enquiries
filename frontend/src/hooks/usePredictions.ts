@@ -43,7 +43,7 @@ export function usePredictions(leads: SampleLead[]) {
       const results = await predictBatch(leads.map(toInput));
       setPredictions(new Map(results.map((p, i) => [leads[i].enquiry_id, p])));
     } catch (err) {
-      setError(apiErrorMessage(err) + " Start the API on port 8000, then retry.");
+      setError(apiErrorMessage(err) + " Then retry.");
     } finally {
       window.clearInterval(tick);
       setLoading(false);

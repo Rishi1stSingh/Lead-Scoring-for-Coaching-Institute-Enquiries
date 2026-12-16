@@ -182,3 +182,33 @@ def test_cors_disallowed_origin_no_header(client: TestClient):
     r = client.get("/health", headers={"Origin": "http://evil.example.com:5173"})
     assert r.status_code == 200
     assert "access-control-allow-origin" not in r.headers
+
+
+PRODUCTION_ORIGINS = [
+    "https://lead-scoring-for-coaching-institute.vercel.app",
+    "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
+]
+
+
+def test_cors_production_origins_on_predict(client: TestClient):
+    # Deployed Vercel frontends must pass CORS on the real prediction routes.
+    for origin in PRODUCTION_ORIGINS:
+        r = client.post("/predict", json=VALID, headers={"Origin": origin})
+        assert r.status_code == 200
+        assert r.headers.get("access-control-allow-origin") == origin
+        b = client.post("/predict-batch", json={"enquiries": [VALID]}, headers={"Origin": origin})
+        assert b.status_code == 200
+        assert b.headers.get("access-control-allow-origin") == origin
+
+
+def test_cors_production_origins_preflight(client: TestClient):
+    for origin in PRODUCTION_ORIGINS:
+        headers = {
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        }
+        r = client.options("/predict-batch", headers=headers)
+        assert r.status_code == 200
+        assert r.headers.get("access-control-allow-origin") == origin
+        assert "POST" in r.headers.get("access-control-allow-methods", "")

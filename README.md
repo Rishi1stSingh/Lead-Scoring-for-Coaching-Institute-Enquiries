@@ -491,7 +491,7 @@ npm run dev
 | API health check | http://127.0.0.1:8000/health |
 
 The frontend talks to `http://127.0.0.1:8000` by default. To point it at a different backend,
-copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_BASE_URL`.
+copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_API_URL`.
 
 ### Optional: regenerate data, retrain, retest
 

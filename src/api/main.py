@@ -6,8 +6,8 @@ with Pydantic. The API never requires enquiry_id or outcome.
 Run from the project root:
     uv run uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 
-CORS: the local React dev server origin is allowed so the
-frontend can call this API in development. No credentials.
+CORS: explicit allow-list of the production Vercel frontend origins and the
+local React dev server origins. No wildcard, no credentials.
 """
 from __future__ import annotations
 import sys
@@ -143,12 +143,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Local development only: allow the Vite dev server origins (5173/5174).
-# Explicit list, never "*". OPTIONS preflight is handled by CORSMiddleware
-# for the allowed methods below.
+# Explicit allow-list, never "*". Includes the production Vercel frontend
+# origins and the local Vite dev server origins (5173/5174). OPTIONS preflight
+# is handled by CORSMiddleware for the allowed methods below.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://lead-scoring-for-coaching-institute.vercel.app",
+        "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
         "http://127.0.0.1:5174",
         "http://localhost:5174",
         "http://127.0.0.1:5173",

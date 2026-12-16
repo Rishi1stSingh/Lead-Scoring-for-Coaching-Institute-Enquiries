@@ -19,7 +19,7 @@ Open http://127.0.0.1:5173 . The backend must run first on port 8000 (see root R
 | `src/main.tsx` | Starts React and renders `<App />`. |
 | `src/App.tsx` | Header, API health pill, and the two tabs (Dashboard / Add new enquiry). Page choice is simple state, no router. |
 | `src/types/api.ts` | TypeScript types that mirror the API JSON exactly. |
-| `src/services/api.ts` | Axios calls (`GET /health`, `POST /predict`) and friendly error text. Base URL comes from `VITE_API_BASE_URL`. |
+| `src/services/api.ts` | Axios calls (`GET /health`, `POST /predict`, `POST /predict-batch`) and friendly error text. Base URL comes from `VITE_API_URL`. |
 | `src/data/sampleLeads.ts` | 50 synthetic sample leads for the demo (hand-written cases + training rows). The consumed final-test set is never used. |
 | `src/hooks/usePredictions.ts` | Scores all sample leads once via the API. Strips `enquiry_id`/`outcome` before sending. Handles loading and error states. |
 | `src/components/StatCard.tsx` | One headline number card. |
@@ -40,7 +40,7 @@ Open http://127.0.0.1:5173 . The backend must run first on port 8000 (see root R
 
 ## Environment variable
 
-`VITE_API_BASE_URL` sets the API base URL. Default is `http://127.0.0.1:8000`, so the local demo needs no `.env` file. See `.env.example`.
+`VITE_API_URL` sets the API base URL. Default is `http://127.0.0.1:8000`, so the local demo needs no `.env` file. In Vercel production it is set to `https://lead-scoring-for-coaching-institute.onrender.com`. The old name `VITE_API_BASE_URL` is still accepted. See `.env.example`.
 
 ## Build check
 

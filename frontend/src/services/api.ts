@@ -1,9 +1,22 @@
 import axios from "axios";
 import type { EnquiryInput, Health, Prediction } from "../types/api";
 
-// The API base URL comes from VITE_API_BASE_URL.
-// Default (no .env needed): local FastAPI on port 8000.
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+// The API base URL is configured in ONE place: the VITE_API_URL environment
+// variable (set in Vercel production to the Render backend URL).
+// VITE_API_BASE_URL is still accepted for old local .env files.
+// With no variable set, local development uses the FastAPI backend on
+// localhost port 8000. A production build never falls back to localhost.
+function resolveApiBase(): string {
+  const raw =
+    import.meta.env.VITE_API_URL ??
+    import.meta.env.VITE_API_BASE_URL ??
+    "";
+  const base = String(raw).trim().replace(/\/+$/, "");
+  if (base) return base;
+  return import.meta.env.DEV ? "http://127.0.0.1:8000" : "";
+}
+
+const API_BASE = resolveApiBase();
 
 const http = axios.create({ baseURL: API_BASE, timeout: 15000 });
 
@@ -11,10 +24,10 @@ const http = axios.create({ baseURL: API_BASE, timeout: 15000 });
 export function apiErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
-      return "Cannot reach the API. Is the backend running on port 8000?";
+      return "Cannot reach the API. Check your connection, then retry.";
     }
     if (error.code === "ECONNABORTED") {
-      return "The API took too long to reply (timeout). Is the backend running on port 8000? Try again.";
+      return "The API took too long to reply. Try again.";
     }
     const detail = (error.response?.data as { detail?: unknown } | undefined)?.detail;
     if (typeof detail === "string" && detail) return detail;
@@ -46,7 +59,7 @@ export async function predictEnquiry(input: EnquiryInput): Promise<Prediction> {
   return data;
 }
 
-const BATCH_TIMEOUT_MS = 10000;
+const BATCH_TIMEOUT_MS = 15000;
 
 /** Score many enquiries with ONE request. Returns predictions in input order.
  *  The dashboard uses this so 50 leads cost one round trip, not 50. */
