@@ -82,7 +82,7 @@ Backend (`pyproject.toml`, Python ≥ 3.13; developed and tested on Python 3.13.
 | Uvicorn ≥ 0.56.0 | API server |
 | pandas ≥ 3.1.2, NumPy ≥ 2.5.5, SciPy ≥ 1.18.1 | Data handling |
 | joblib ≥ 1.6.0 | Saved model file (`models/v2_lead_scoring_model.joblib`) |
-| pytest ≥ 9.2.0 | 91 automated tests in `tests/` |
+| pytest ≥ 9.2.0 | 101 automated tests in `tests/` |
 | matplotlib, seaborn | EDA charts in reports |
 
 Dependency manager: **uv** (`pyproject.toml` + `uv.lock`). `requirements.txt` mirrors the runtime list.
@@ -310,9 +310,9 @@ PYTHONPATH=. uv run python -m experiments.final_assignment_evaluation.run_evalua
 
 ### Automated tests
 
-91 tests in `tests/` cover the predictor, API validation, batch/single equivalence, config
-parity between backend and frontend, and the final-assignment behaviour (three reasons, score
-conversion, next-action rules, error handling). Run them with:
+101 tests in `tests/` cover the predictor, API validation, CORS origins and preflight,
+batch/single equivalence, config parity between backend and frontend, and the final-assignment
+behaviour (three reasons, score conversion, next-action rules, error handling). Run them with:
 
 ```bash
 PYTHONPATH=. uv run pytest tests -q
@@ -541,7 +541,7 @@ uv run python scripts/export_frontend_v2_config.py
 Checks:
 
 ```bash
-PYTHONPATH=. uv run pytest tests -q      # 91 tests
+PYTHONPATH=. uv run pytest tests -q      # 101 tests
 cd frontend && npm run build             # TypeScript check + Vite build
 ```
 
@@ -565,7 +565,7 @@ LLM API is called at inference time.
   and suggested next action.
 - React + TypeScript dashboard (cards, charts, filters, sorted table, lead detail, new-enquiry form).
 - Final-test evaluation (400 records, scored once), a separate 24-case synthetic check, and
-  91 automated tests.
+  101 automated tests.
 - Cost-per-100-requests note (₹0 external API cost; see Section K).
 
 ### Not Done / Future Improvements
@@ -653,7 +653,7 @@ See Section E of [`reports/final_evaluation_report.md`](reports/final_evaluation
 ├── models/
 │   ├── v2_lead_scoring_model.joblib Frozen production model
 │   └── model_metadata.json          Model version, hyperparameters, recorded test metrics
-├── tests/                           91 automated tests (API, predictor, batch, config parity)
+├── tests/                           101 automated tests (API, predictor, batch, CORS, config parity)
 ├── reports/                         EDA, benchmark, tuning, evaluation and audit reports
 ├── notebooks/                       Analysis notebooks
 ├── pyproject.toml / uv.lock         Python dependencies (uv)
