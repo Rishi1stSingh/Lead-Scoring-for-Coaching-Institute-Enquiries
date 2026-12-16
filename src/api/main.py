@@ -7,10 +7,12 @@ Run from the project root:
     uv run uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 
 CORS: explicit allow-list of the production Vercel frontend origins and the
-local React dev server origins. No wildcard, no credentials.
+local React dev server origins. Production origins come from the comma-
+separated CORS_ORIGINS environment variable. No wildcard, no credentials.
 """
 from __future__ import annotations
 import sys
+import os
 from pathlib import Path
 
 import logging
@@ -136,6 +138,53 @@ async def lifespan(app: FastAPI):
     yield
 
 
+# Default production origins, used when CORS_ORIGINS is not set.
+# Include: stable production domain and current Vercel deployment domains.
+DEFAULT_PRODUCTION_ORIGINS = [
+    "https://lead-scoring-for-coaching-institute.vercel.app",
+    "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
+    "https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app",
+]
+
+# Local Vite dev server origins. Always allowed in addition to the
+# production allowlist.
+DEV_ORIGINS = [
+    "http://127.0.0.1:5174",
+    "http://localhost:5174",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+]
+
+
+def parse_cors_origins(raw: str | None) -> list[str]:
+    """Parse comma-separated origins, trimming whitespace.
+
+    Empty entries and wildcard "*" are ignored. When raw is None or has
+    no valid origins, the default production origins are returned.
+    """
+    if raw is None:
+        return list(DEFAULT_PRODUCTION_ORIGINS)
+    origins: list[str] = []
+    for part in raw.split(","):
+        origin = part.strip()
+        if not origin or origin == "*":
+            continue
+        if origin not in origins:
+            origins.append(origin)
+    return origins or list(DEFAULT_PRODUCTION_ORIGINS)
+
+
+def get_allowed_origins(raw: str | None = None) -> list[str]:
+    """Build the full CORS allowlist: configured production origins plus
+    local dev origins. Never returns a wildcard origin."""
+    env_value = os.environ.get("CORS_ORIGINS") if raw is None else raw
+    origin_list = parse_cors_origins(env_value)
+    for origin in DEV_ORIGINS:
+        if origin not in origin_list:
+            origin_list.append(origin)
+    return origin_list
+
+
 app = FastAPI(
     title="Lead Scoring API (V2) — Punjab Skills Academy",
     description=_API_DESCRIPTION,
@@ -143,20 +192,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Explicit allow-list, never "*". Includes the production Vercel frontend
-# origins and the local Vite dev server origins (5173/5174). OPTIONS preflight
-# is handled by CORSMiddleware for the allowed methods below.
+# Explicit allow-list, never "*". Production origins come from the
+# comma-separated CORS_ORIGINS environment variable (see README). Local Vite
+# dev server origins are always added. OPTIONS preflight is handled by
+# CORSMiddleware for the allowed methods below.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://lead-scoring-for-coaching-institute.vercel.app",
-        "https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app",
-        "https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app",
-        "http://127.0.0.1:5174",
-        "http://localhost:5174",
-        "http://127.0.0.1:5173",
-        "http://localhost:5173",
-    ],
+    allow_origins=get_allowed_origins(),
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
     allow_credentials=False,

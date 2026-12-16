@@ -437,8 +437,33 @@ values. To support a new course, source or location, a new model must first be t
 validated on data that includes that value, and the supported lists updated in the central config.
 Until then the API rejects it clearly.
 
-CORS: local development only — explicit origins `http://127.0.0.1:5173`, `localhost:5173`,
-`5174` variants. No wildcard origin, no credentials.
+### CORS configuration
+
+The allowed browser origins are explicit. No wildcard origin (`*`) and no credentials
+(`allow_credentials=False`). Allowed methods are `GET` and `POST`. Allowed request header is
+`Content-Type`.
+
+Production origins come from the comma-separated environment variable `CORS_ORIGINS`.
+Whitespace around each origin is trimmed. Unknown origins are rejected on OPTIONS preflight
+(HTTP 400) and get no `Access-Control-Allow-Origin` header.
+
+On Render, set `CORS_ORIGINS` in the service environment, for example:
+
+```text
+CORS_ORIGINS=https://lead-scoring-for-coaching-institute.vercel.app,https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app,https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app
+```
+
+Documented origins:
+
+- Stable production frontend: `https://lead-scoring-for-coaching-institute.vercel.app`
+- Current Vercel deployment: `https://lead-scoring-for-coaching-institute-enquiries-ovmdwptf2.vercel.app`
+- Earlier Vercel deployment: `https://lead-scoring-for-coaching-institute-enquiries-o5cdm6bha.vercel.app`
+
+If `CORS_ORIGINS` is not set, the API falls back to those three production origins. To allow a
+new frontend domain, add it to `CORS_ORIGINS` on Render and redeploy; no code change is needed.
+
+Local development origins are always allowed in addition to `CORS_ORIGINS`:
+`http://127.0.0.1:5173`, `http://localhost:5173`, `http://127.0.0.1:5174`, `http://localhost:5174`.
 
 ## H. Installation and Setup
 
